@@ -1,6 +1,6 @@
 # Reset between cohorts
 
-After an event you'll have 70+ `student/*` branches. Options:
+After an event you'll have 70+ `student/*` branches.
 
 ## Option A — Keep it as a snapshot (recommended)
 Do nothing, or archive the repo (Settings → Archive). It becomes read-only and stays as a record of what people built. Start the next cohort with a brand-new repo from the same starter (copy this folder, run `instructor/setup.sh` with a new name).
@@ -26,7 +26,7 @@ gh api "repos/$REPO/collaborators" --paginate -q '.[].login' \
   | while read -r u; do gh api -X DELETE "repos/$REPO/collaborators/$u" && echo "removed $u"; done
 ```
 
-(That removes everyone, including any co-instructors — re-add them after.)
+(That removes everyone, including any co-instructors. Re-add them after.)
 
 ## Option C — Fresh repo per cohort
-Cleanest for recurring runs: keep this folder as the template, and each time run `instructor/setup.sh` pointed at a new name like `claude-dojo-playground-2026-09`. Old cohorts stay frozen, new one starts empty.
+This is cleanest for recurring runs. Keep this folder as the template and run `instructor/setup.sh` with a new name like `claude-dojo-playground-2026-09` each time. Old cohorts stay frozen and the new one starts empty.
